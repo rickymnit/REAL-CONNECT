@@ -1,4 +1,9 @@
 import { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Navigation } from "lucide-react";
+import { JharokhaDivider, JalMahal } from "@/components/ui/JaipurMotifs";
+import { site } from "@/lib/site";
+import { InstagramLink } from "@/components/ui/Instagram";
 
 export const metadata: Metadata = {
   title: "Sermons",
@@ -17,32 +22,47 @@ export default function SermonsPage() {
           <h1 className="text-4xl md:text-5xl font-heading font-bold text-charcoal-700 mt-3 mb-6">
             Sermons
           </h1>
+          <JharokhaDivider className="mx-auto -mt-2 mb-6 w-40 h-7 text-primary/50" />
           <p className="text-charcoal-500 text-lg max-w-2xl mx-auto">
             Watch inspiring messages that transform lives and deepen your faith journey.
           </p>
         </div>
 
-        {/* Placeholder for sermons grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="glass glass-hover rounded-3xl overflow-hidden"
+        {/* Empty state until sermons are published (avoid placeholder cards) */}
+        <div className="glass relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] px-6 py-14 md:px-14 text-center">
+          <JalMahal className="mx-auto mb-6 w-40 text-primary/30" />
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-charcoal-700">
+            Our sermon library is on its way
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-charcoal-500 leading-relaxed">
+            We&apos;re getting recorded messages ready to share here. Until then, the best
+            way to hear one is in person — join us every {site.service.day} at{" "}
+            {site.service.time} on the rooftop of Hotel Shree Residency.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-primary/30 hover:brightness-110 transition-all"
             >
-              <div className="aspect-video bg-gradient-to-br from-primary-200 to-secondary-200" />
-              <div className="p-6">
-                <h3 className="text-xl font-heading font-bold text-charcoal-700 mb-2">
-                  Sermon Title {i}
-                </h3>
-                <p className="text-charcoal-500 text-sm mb-4">
-                  Speaker Name • Category
-                </p>
-                <p className="text-charcoal-600">
-                  Sermon description goes here. This is a placeholder for sermon content.
-                </p>
-              </div>
-            </div>
-          ))}
+              Plan your visit
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <a
+              href={site.maps.directions}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/70 border border-white text-primary-600 font-medium rounded-full hover:bg-white transition-colors"
+            >
+              <Navigation size={18} aria-hidden="true" />
+              Get directions
+            </a>
+          </div>
+          <p className="mt-6 text-sm text-charcoal-500">
+            Want to know when sermons go live?{" "}
+            <InstagramLink variant="link" iconSize={14} className="align-middle">
+              Follow {site.instagram.handle}
+            </InstagramLink>
+          </p>
         </div>
       </div>
     </div>

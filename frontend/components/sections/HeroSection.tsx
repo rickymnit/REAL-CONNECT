@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Navigation } from "lucide-react";
 import heroImage from "./hero-image.jpeg";
+import { site } from "@/lib/site";
+import { JaipurSkyline, Kite } from "@/components/ui/JaipurMotifs";
 
 export function HeroSection() {
   return (
@@ -18,6 +20,15 @@ export function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-accent-900/70 via-accent-800/45 to-accent-900/80" />
         <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 via-transparent to-secondary/25 mix-blend-soft-light" />
+      </div>
+
+      {/* Jaipur accents — deliberately faint */}
+      <JaipurSkyline className="absolute bottom-0 left-0 z-[1] w-full aspect-[10/1] max-h-36 text-white/10" />
+      <div className="absolute top-32 right-[9%] z-[1] hidden md:block">
+        <Kite className="kite-drift w-8 h-14 text-primary-200/50" />
+      </div>
+      <div className="absolute top-52 right-[17%] z-[1] hidden md:block">
+        <Kite className="kite-drift-slow w-5 h-9 text-secondary-200/40" />
       </div>
 
       {/* Content */}
@@ -68,13 +79,15 @@ export function HeroSection() {
               Visit Us This Sunday
               <ArrowRight size={18} />
             </Link>
-            <Link
-              href="/sermons"
+            <a
+              href={site.maps.directions}
+              target="_blank"
+              rel="noopener noreferrer"
               className="glass-dark inline-flex items-center gap-2 px-8 py-4 text-white font-medium rounded-full hover:bg-white/20 transition-all"
             >
-              <Play size={18} />
-              Watch Sermons
-            </Link>
+              <Navigation size={18} aria-hidden="true" />
+              Get Directions
+            </a>
           </motion.div>
 
           {/* Service Time Badge */}
@@ -86,7 +99,8 @@ export function HeroSection() {
           >
             <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
             <span className="text-white/90 text-sm">
-              Sunday Service: <span className="text-white font-semibold">10:00 AM</span>
+              {site.service.day}s <span className="text-white font-semibold">{site.service.time}</span>
+              <span className="hidden sm:inline"> · {site.address.short.replace(", Jaipur", "")}</span>
             </span>
           </motion.div>
         </div>

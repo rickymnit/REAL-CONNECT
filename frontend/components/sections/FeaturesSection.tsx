@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Video, Users, Calendar } from "lucide-react";
 import Link from "next/link";
+import { JharokhaDivider } from "@/components/ui/JaipurMotifs";
 
 const features = [
   {
@@ -44,9 +45,10 @@ export function FeaturesSection() {
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-charcoal-700 mt-3">
             Experience Real Connect
           </h2>
+          <JharokhaDivider className="mx-auto mt-4 w-40 h-7 text-primary/50" />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
@@ -56,9 +58,9 @@ export function FeaturesSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Link href={feature.link} className="group block">
-                <div className="glass glass-hover p-8 rounded-3xl h-full">
+                <div className="glass glass-hover p-5 md:p-8 rounded-3xl h-full flex md:block gap-4 items-start">
                   <div
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 ${
+                    className={`w-12 h-12 md:w-16 md:h-16 shrink-0 rounded-2xl flex items-center justify-center md:mb-6 ${
                       feature.color === "primary"
                         ? "bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/20"
                         : feature.color === "secondary"
@@ -66,9 +68,9 @@ export function FeaturesSection() {
                         : "bg-gradient-to-br from-accent/20 to-accent/5 text-accent ring-1 ring-accent/20"
                     }`}
                   >
-                    <feature.icon size={32} />
+                    <feature.icon className="w-6 h-6 md:w-8 md:h-8" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-heading font-bold text-charcoal-700 mb-3 group-hover:text-primary transition-colors">
+                  <h3 className="text-lg md:text-xl font-heading font-bold text-charcoal-700 mb-1 md:mb-3 group-hover:text-primary transition-colors">
                     {feature.title}
                   </h3>
                   <p className="text-charcoal-500 leading-relaxed">

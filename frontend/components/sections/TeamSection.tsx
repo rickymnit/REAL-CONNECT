@@ -1,19 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
+import { HawaMahal } from "@/components/ui/JaipurMotifs";
 
-const team = [
+type Leader = {
+  name: string;
+  initials: string;
+  role: string;
+  bio: string;
+  /** Real photo path, e.g. "/images/team/brian-liz.jpg". Leave empty to show the monogram. */
+  image?: string;
+};
+
+const team: Leader[] = [
   {
     name: "Paul & Esther",
+    initials: "P & E",
     role: "Lead Planter",
     bio: "Peterkin Paul works as the HR Manager cum life skills trainer at a reputed school in Jaipur. He comes with years of experience in counseling teenagers and young professionals in life skills. He is married to Esther who works as a Music Teacher and they have two kids.",
-    image: "https://images.unsplash.com/photo-1609234656388-0ff363383899?w=400&h=500&fit=crop",
   },
   {
     name: "Brian & Liz",
+    initials: "B & L",
     role: "Associate Pastors and Connect Group Leaders",
     bio: "Brian is a Director at an IT firm, while Liz is a senior marketing executive. They are married and blessed with a daughter.\n\nTogether, they serve as Associate Pastors of the church and lead a Connect Group. They are passionate worshippers with a deep love for God and a heart for building meaningful relationships, nurturing spiritual growth, and serving the church community.",
-    image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&h=500&fit=crop",
   },
 ];
 
@@ -45,10 +56,22 @@ export function TeamSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="glass glass-hover rounded-3xl overflow-hidden"
             >
-              <div
-                className="aspect-[4/3] bg-cover bg-center"
-                style={{ backgroundImage: `url(${member.image})` }}
-              />
+              {member.image ? (
+                <div className="relative aspect-[4/3]">
+                  <Image src={member.image} alt={member.name} fill className="object-cover" sizes="(min-width: 768px) 28rem, 100vw" />
+                </div>
+              ) : (
+                // Monogram until a real photo is provided — never stock faces for named people
+                <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary-300 via-primary to-secondary">
+                  <div className="absolute inset-0 jaali-pattern opacity-[0.12]" aria-hidden="true" />
+                  <HawaMahal className="absolute -bottom-2 -right-4 w-40 text-white/20" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="font-heading italic text-6xl md:text-7xl text-white drop-shadow-sm" aria-hidden="true">
+                      {member.initials}
+                    </span>
+                  </div>
+                </div>
+              )}
               <div className="p-6">
                 <h3 className="text-xl font-heading font-bold text-charcoal-700 mb-1">
                   {member.name}

@@ -2,12 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-
-:root {
-  --font-inter: 'Inter', sans-serif;
-  --font-playfair: 'Playfair Display', serif;
-}
+/* Fonts are loaded via next/font in app/layout.tsx (sets --font-inter / --font-playfair on <html>) */
 
 * {
   box-sizing: border-box;
@@ -23,7 +18,7 @@ body {
 }
 
 body {
-  font-family: var(--font-inter);
+  font-family: var(--font-inter), system-ui, sans-serif;
   background-color: #FDF7F5;
   color: #2D2D2D;
   line-height: 1.6;
@@ -46,7 +41,7 @@ body::before {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-playfair);
+  font-family: var(--font-playfair), Georgia, serif;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -233,6 +228,30 @@ button {
 .card-hover:hover {
   transform: translateY(-4px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Jaipur accents ---------- */
+/* Jaali (carved stone lattice) texture — apply on an absolutely-positioned layer */
+.jaali-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='white' stroke-width='1'%3E%3Cpath d='M22 3 41 22 22 41 3 22Z'/%3E%3Ccircle cx='22' cy='22' r='6'/%3E%3Cpath d='M22 16v-5M22 28v5M16 22h-5M28 22h5'/%3E%3Cpath d='M0 0l5 5M44 0l-5 5M0 44l5-5M44 44l-5-5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 44px 44px;
+}
+
+/* Slow drifting kite (patang) */
+@keyframes kite-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  50% { transform: translate(6px, -10px) rotate(5deg); }
+}
+.kite-drift {
+  animation: kite-drift 7s ease-in-out infinite;
+  transform-origin: 50% 20%;
+}
+.kite-drift-slow {
+  animation: kite-drift 10s ease-in-out infinite reverse;
+  transform-origin: 50% 20%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kite-drift, .kite-drift-slow { animation: none; }
 }
 
 /* Animation utilities */

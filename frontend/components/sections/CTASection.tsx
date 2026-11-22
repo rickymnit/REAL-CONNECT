@@ -3,6 +3,9 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { HawaMahal, Kite } from "@/components/ui/JaipurMotifs";
+import { InstagramLink } from "@/components/ui/Instagram";
+import { site } from "@/lib/site";
 
 export function CTASection() {
   return (
@@ -16,6 +19,8 @@ export function CTASection() {
         >
           <div className="pointer-events-none absolute -top-20 -right-10 w-72 h-72 rounded-full bg-white/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-10 w-80 h-80 rounded-full bg-accent/40 blur-3xl" />
+          <HawaMahal className="absolute -bottom-1 right-4 md:right-10 w-32 md:w-48 text-white/15" />
+          <Kite className="kite-drift absolute top-8 left-8 md:left-14 hidden sm:block w-7 h-12 text-white/30" />
           <div className="relative">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white mb-6">
             Ready to Visit?
@@ -32,12 +37,9 @@ export function CTASection() {
               Plan Your Visit
               <ArrowRight size={18} />
             </Link>
-            <Link
-              href="/about"
-              className="glass-dark inline-flex items-center justify-center gap-2 px-8 py-4 text-white font-medium rounded-full hover:bg-white/20 transition-colors"
-            >
-              Learn More About Us
-            </Link>
+            <InstagramLink variant="glass" href={site.instagram.dm} className="px-8 py-4">
+              Say hi on Instagram
+            </InstagramLink>
           </div>
           </div>
         </motion.div>

@@ -5,8 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, Instagram } from "lucide-react";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { HawaMahal } from "@/components/ui/JaipurMotifs";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -38,6 +40,19 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
+  // Mobile menu: lock background scroll and close on Escape
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <>
       <motion.header
@@ -51,6 +66,7 @@ export function Navbar() {
       >
         <div className="container-custom">
           <nav
+            aria-label="Main"
             className={cn(
               "glass-pink flex items-center justify-between rounded-full transition-all duration-300",
               isScrolled ? "pl-4 pr-2 py-1.5" : "pl-4 pr-2.5 py-2"
@@ -77,6 +93,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "px-4 py-2 text-sm font-medium rounded-full transition-all",
                     isActive(link.href)
@@ -90,7 +107,17 @@ export function Navbar() {
             </div>
 
             {/* CTA Button */}
-            <div className="hidden lg:block">
+            <div className="hidden lg:flex items-center gap-2">
+              <a
+                href={site.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Follow ${site.instagram.handle} on Instagram`}
+                title={`Follow ${site.instagram.handle}`}
+                className="w-10 h-10 rounded-full flex items-center justify-center text-secondary bg-white/60 border border-white/80 hover:bg-white hover:text-primary-600 hover:scale-105 transition-all"
+              >
+                <Instagram size={19} aria-hidden="true" />
+              </a>
               <Link
                 href="/contact"
                 className="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:brightness-110 transition-all"
@@ -103,7 +130,9 @@ export function Navbar() {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden p-2.5 rounded-full text-charcoal-700 hover:bg-white/70 transition-colors"
-              aria-label="Toggle menu"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -130,6 +159,10 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site menu"
               className="glass-pink fixed top-3 right-3 bottom-3 w-[290px] rounded-3xl z-50 lg:hidden"
             >
               <div className="p-6">
@@ -159,6 +192,7 @@ export function Navbar() {
                     >
                       <Link
                         href={link.href}
+                        aria-current={isActive(link.href) ? "page" : undefined}
                         className={cn(
                           "block py-3 px-4 text-lg font-medium rounded-lg transition-colors",
                           isActive(link.href)
@@ -179,7 +213,18 @@ export function Navbar() {
                   >
                     Visit Us This Sunday
                   </Link>
+                  <a
+                    href={site.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex w-full items-center justify-center gap-2 py-3 px-4 rounded-full bg-white/70 border border-white text-primary-600 font-medium hover:bg-white transition-colors"
+                  >
+                    <Instagram size={18} aria-hidden="true" />
+                    Follow {site.instagram.handle}
+                  </a>
                 </div>
+
+                <HawaMahal className="mx-auto mt-10 w-32 text-primary/20" />
               </div>
             </motion.div>
           </>

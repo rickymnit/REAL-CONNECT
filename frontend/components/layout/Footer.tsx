@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Youtube } from "lucide-react";
+import { MapPin, Mail, Clock, Instagram, Navigation } from "lucide-react";
+import { InstagramLink } from "@/components/ui/Instagram";
+import { site } from "@/lib/site";
 import { NewsletterForm } from "@/components/features/NewsletterForm";
+import { JaipurSkyline } from "@/components/ui/JaipurMotifs";
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
@@ -25,8 +28,9 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-gradient-to-br from-accent-800 via-accent-700 to-primary-900 text-white">
       <div className="pointer-events-none absolute -top-32 left-1/4 w-[30rem] h-[30rem] rounded-full bg-primary/25 blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 -right-20 w-96 h-96 rounded-full bg-secondary/25 blur-3xl" />
+      <JaipurSkyline className="absolute bottom-0 left-0 w-full aspect-[10/1] max-h-40 text-white/[0.06]" />
       {/* Main Footer */}
-      <div className="relative container-custom section-padding">
+      <div className="relative container-custom pt-16 pb-12 md:pt-20 md:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-1">
@@ -47,32 +51,7 @@ export function Footer() {
               A multicultural Christian church in Jaipur where everyone belongs. 
               Come experience authentic community and grow in your faith journey.
             </p>
-            <div className="flex gap-4">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-dark w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition-colors"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-dark w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition-colors"
-              >
-                <Instagram size={18} />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-dark w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition-colors"
-              >
-                <Youtube size={18} />
-              </a>
-            </div>
+            <InstagramLink variant="glass" className="!px-5 !py-2.5 text-sm" />
           </div>
 
           {/* Quick Links */}
@@ -116,25 +95,45 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-primary-300 mt-0.5 shrink-0" />
                 <span className="text-white/70 text-sm">
-                  Rooftop, Hotel Shree Residency<br />
-                  122, Dhuleshwar Mahadev Mandir Ln,<br />
-                  near MI Road, C-Scheme<br />
-                  Jaipur, Rajasthan 302001
+                  {site.address.venue}
+                  {site.address.lines.map((l) => (
+                    <span key={l} className="block">{l}</span>
+                  ))}
+                  <a
+                    href={site.maps.directions}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 font-medium text-primary-200 hover:text-white underline-offset-4 hover:underline"
+                  >
+                    <Navigation size={14} aria-hidden="true" />
+                    Get directions
+                  </a>
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Clock size={18} className="text-primary-300 shrink-0" />
                 <span className="text-white/70 text-sm">
-                  Sundays at 10:00 AM
+                  {site.service.day}s at {site.service.time}
                 </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Instagram size={18} className="text-primary-300 shrink-0" aria-hidden="true" />
+                <a
+                  href={site.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/90 font-medium hover:text-primary-300 transition-colors text-sm"
+                >
+                  {site.instagram.handle}
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-primary-300 shrink-0" />
                 <a
-                  href="mailto:realconnectjaipur@gmail.com"
-                  className="text-white/70 hover:text-primary-300 transition-colors text-sm"
+                  href={`mailto:${site.email}`}
+                  className="text-white/70 hover:text-primary-300 transition-colors text-sm break-all"
                 >
-                  realconnectjaipur@gmail.com
+                  {site.email}
                 </a>
               </li>
             </ul>
@@ -142,12 +141,15 @@ export function Footer() {
         </div>
 
         {/* Newsletter Section */}
+        {/* full-width row: copy left, form right — fills the old empty right-hand space */}
         <div className="mt-12">
-          <div className="glass-dark max-w-2xl rounded-3xl p-6 md:p-8">
-            <h3 className="text-lg font-heading font-semibold mb-2">Stay Updated</h3>
-            <p className="text-white/70 text-sm mb-4">
-              Subscribe to our newsletter for the latest sermons, events, and updates.
-            </p>
+          <div className="glass-dark grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center rounded-3xl p-6 md:p-8">
+            <div>
+              <h3 className="text-lg font-heading font-semibold mb-1">Stay Updated</h3>
+              <p className="text-white/70 text-sm">
+                Subscribe to our newsletter for the latest sermons, events, and updates.
+              </p>
+            </div>
             <NewsletterForm />
           </div>
         </div>

@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import Link from "next/link";
+import { JharokhaDivider } from "@/components/ui/JaipurMotifs";
 
 export const metadata: Metadata = {
   title: "Jesus",
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 export default function JesusPage() {
   return (
     <div className="pt-32 pb-20">
-      <div className="container-custom max-w-4xl">
+      <div className="container-custom max-w-3xl">
         <div className="text-center mb-16">
           <span className="text-primary font-medium text-sm tracking-wider uppercase">
             Discover
@@ -17,10 +19,11 @@ export default function JesusPage() {
           <h1 className="text-4xl md:text-5xl font-heading font-bold text-charcoal-700 mt-3 mb-6">
             Who is Jesus?
           </h1>
+          <JharokhaDivider className="mx-auto -mt-2 mb-6 w-40 h-7 text-primary/50" />
         </div>
 
-        <div className="prose prose-lg max-w-none text-charcoal-600">
-          <p className="text-xl leading-relaxed mb-8">
+        <div className="text-charcoal-600 text-[1.0625rem] leading-[1.8]">
+          <p className="font-heading text-2xl md:text-[1.75rem] leading-snug text-charcoal-700 mb-10">
             Real Connect Church is made up of a bunch of professionals – Engineers, 
             Businessmen, HR Professionals, Government officials, students and the like. 
             We believe in Jesus Christ, love him and follow him.
@@ -41,7 +44,7 @@ export default function JesusPage() {
             Either way, you are welcome to join us for one of our Sunday morning meetings.
           </p>
 
-          <div className="glass p-8 rounded-3xl my-12">
+          <div className="glass p-8 md:p-10 rounded-3xl my-12 border-l-4 !border-l-primary/50">
             <h2 className="text-2xl font-heading font-bold text-charcoal-700 mb-4">
               Why Jesus Matters
             </h2>
@@ -57,12 +60,12 @@ export default function JesusPage() {
           </div>
 
           <div className="text-center mt-12">
-            <a
+            <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-primary/30 hover:brightness-110 transition-all"
             >
               Visit Us This Sunday
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -6,15 +6,16 @@ import { ContactInfo } from "@/components/sections/ContactInfo";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with Real Connect Church. We'd love to hear from you and answer any questions you may have.",
+    "Plan your visit to Real Connect Church in C-Scheme, Jaipur — Sundays at 10:00 AM. Get directions or send us a message.",
 };
 
 export default function ContactPage() {
   return (
     <>
       <ContactHero />
-      <ContactFormSection />
+      {/* Visitors mostly want "where & when" first; the form comes second */}
       <ContactInfo />
+      <ContactFormSection />
     </>
   );
 }

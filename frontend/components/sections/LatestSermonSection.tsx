@@ -3,11 +3,13 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Play, ArrowRight } from "lucide-react";
+import { JalMahal } from "@/components/ui/JaipurMotifs";
 
 export function LatestSermonSection() {
   return (
-    <section className="py-20">
-      <div className="container-custom">
+    <section className="relative py-20 overflow-hidden">
+      <JalMahal className="absolute top-2 right-[4%] hidden lg:block w-48 text-primary/10" />
+      <div className="relative container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Video Thumbnail */}
           <motion.div

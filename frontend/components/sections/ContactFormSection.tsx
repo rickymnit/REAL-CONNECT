@@ -42,8 +42,16 @@ export function ContactFormSection() {
   };
 
   return (
-    <section className="py-20">
+    <section className="pt-8 pb-20 md:pt-12" aria-labelledby="message-heading">
       <div className="container-custom max-w-2xl">
+        <div className="text-center mb-8">
+          <h2 id="message-heading" className="text-2xl md:text-3xl font-heading font-bold text-charcoal-700">
+            Prefer email? Send us a message
+          </h2>
+          <p className="mt-2 text-charcoal-500">
+            Questions, prayer requests, or just hello — we&apos;d love to hear from you.
+          </p>
+        </div>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

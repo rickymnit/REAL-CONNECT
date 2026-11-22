@@ -5,6 +5,7 @@ import { FeaturesSection } from "@/components/sections/FeaturesSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { LatestSermonSection } from "@/components/sections/LatestSermonSection";
+import { InstagramSection } from "@/components/sections/InstagramSection";
 
 export const metadata: Metadata = {
   title: "Real Connect Church | You Belong Here",
@@ -19,6 +20,7 @@ export default function HomePage() {
       <ServiceInfoSection />
       <FeaturesSection />
       <TestimonialsSection />
+      <InstagramSection />
       <LatestSermonSection />
       <CTASection />
     </>

@@ -1,13 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Clock, Users } from "lucide-react";
+import { MapPin, Clock, Users, Navigation, Instagram } from "lucide-react";
+import { site } from "@/lib/site";
 import Link from "next/link";
+import { HawaMahal } from "@/components/ui/JaipurMotifs";
 
 export function ServiceInfoSection() {
   return (
-    <section className="py-20">
-      <div className="container-custom">
+    <section className="relative py-20 overflow-hidden">
+      <HawaMahal className="absolute bottom-4 right-[4%] hidden lg:block w-56 text-primary/10" />
+      <div className="relative container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <motion.div
@@ -35,7 +38,7 @@ export function ServiceInfoSection() {
                 </div>
                 <div>
                   <p className="font-semibold text-charcoal-700">Service Time</p>
-                  <p className="text-charcoal-500">Every Sunday at 10:00 AM</p>
+                  <p className="text-charcoal-500">Every {site.service.day} at {site.service.time}</p>
                 </div>
               </div>
 
@@ -45,7 +48,18 @@ export function ServiceInfoSection() {
                 </div>
                 <div>
                   <p className="font-semibold text-charcoal-700">Location</p>
-                  <p className="text-charcoal-500">Rooftop, Hotel Shree Residency, 122, Dhuleshwar Mahadev Mandir Ln, near MI Road, C-Scheme, Jaipur 302001</p>
+                  <p className="text-charcoal-500">
+                    {[site.address.venue, ...site.address.lines].map((l) => l.replace(/,$/, "")).join(", ")}
+                  </p>
+                  <a
+                    href={site.maps.directions}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-secondary underline-offset-4 hover:underline"
+                  >
+                    <Navigation size={14} aria-hidden="true" />
+                    Get directions
+                  </a>
                 </div>
               </div>
 
@@ -56,6 +70,15 @@ export function ServiceInfoSection() {
                 <div>
                   <p className="font-semibold text-charcoal-700">Connect Groups</p>
                   <p className="text-charcoal-500">Mid-week small groups available</p>
+                  <a
+                    href={site.instagram.dm}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-secondary underline-offset-4 hover:underline"
+                  >
+                    <Instagram size={14} aria-hidden="true" />
+                    Message us on Instagram to join
+                  </a>
                 </div>
               </div>
             </div>
@@ -78,15 +101,15 @@ export function ServiceInfoSection() {
           >
             <div className="glass relative rounded-3xl overflow-hidden p-2">
               <iframe
-                src="https://maps.google.com/maps?q=Hotel+Shree+Residency%2C+122%2C+Dhuleshwar+Mahadev+Mandir+Ln%2C+C-Scheme%2C+Jaipur%2C+Rajasthan+302001&z=16&output=embed"
-                title="Map to Hotel Shree Residency, C-Scheme, Jaipur"
+                src={site.maps.embed}
+                title={`Map to ${site.address.short}`}
                 width="100%"
                 height="450"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="rounded-2xl grayscale-[20%]"
+                className="rounded-2xl grayscale-[20%] h-[300px] md:h-[450px]"
               />
             </div>
           </motion.div>

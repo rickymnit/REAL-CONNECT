@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export function ContactHero() {
   return (
-    <section className="relative pt-32 pb-20 bg-cream-100">
+    <section className="relative pt-32 pb-20">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

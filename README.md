@@ -181,8 +181,8 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 ## Church Information
 
 - **Name**: Real Connect Church
-- **Location**: 54/23, Rajatpath, Mansarovar, Jaipur (Opposite Teuram Park)
-- **Service Time**: Sunday 10:30 AM
+- **Location**: Rooftop of Hotel Shree Residency, 122, Dhuleshwar Mahadev Mandir Ln, near MI Road, C-Scheme, Jaipur, Rajasthan 302001
+- **Service Time**: Sunday 10:00 AM
 - **Connect Groups**: Wednesday 7:00 PM
 
 ## License

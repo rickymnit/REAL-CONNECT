@@ -24,9 +24,25 @@ body {
 
 body {
   font-family: var(--font-inter);
-  background-color: #FAF9F6;
+  background-color: #FDF7F5;
   color: #2D2D2D;
   line-height: 1.6;
+  position: relative;
+}
+
+/* Jaipur "pink sky" backdrop — soft colour blobs that glass panels blur over */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vw 40vw at 8% 12%, rgba(227, 136, 122, 0.45), transparent 60%),
+    radial-gradient(35vw 35vw at 92% 20%, rgba(168, 50, 94, 0.28), transparent 60%),
+    radial-gradient(45vw 45vw at 75% 85%, rgba(240, 188, 208, 0.55), transparent 60%),
+    radial-gradient(30vw 30vw at 15% 80%, rgba(244, 201, 140, 0.35), transparent 60%),
+    linear-gradient(160deg, #FDF4F3 0%, #FBE6E3 50%, #FCF1F5 100%);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -41,27 +57,27 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F0E8;
+  background: #FAEDE9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4A574;
+  background: #E3887A;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C48A54;
+  background: #BE4F5C;
 }
 
 /* Selection */
 ::selection {
-  background-color: #D4A574;
+  background-color: #BE4F5C;
   color: white;
 }
 
 /* Focus styles */
 :focus-visible {
-  outline: 2px solid #D4A574;
+  outline: 2px solid #BE4F5C;
   outline-offset: 2px;
 }
 
@@ -87,22 +103,27 @@ button {
 }
 
 /* Container */
+/* Only horizontal padding here, so utilities like pt-32 / py-6 still apply */
 .container-custom {
   width: 100%;
   max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 @media (min-width: 640px) {
   .container-custom {
-    padding: 0 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .container-custom {
-    padding: 0 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
@@ -128,17 +149,80 @@ button {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #D4A574 0%, #8B4557 100%);
+  background: linear-gradient(135deg, #BE4F5C 0%, #A8325E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Glass effect */
+/* ---------- Glassmorphism ---------- */
+/* Light frosted panel — default card on pink backdrop */
 .glass {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 8px 32px rgba(190, 79, 92, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Denser panel — for nav and anything that must stay legible over photos */
+.glass-strong {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 40px rgba(122, 31, 61, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Pink-tinted frosted panel — navbar & mobile menu (Jaipur blush) */
+.glass-pink {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 230, 227, 0.86) 0%,
+    rgba(245, 201, 195, 0.78) 50%,
+    rgba(248, 224, 233, 0.84) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 40px rgba(190, 79, 92, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Dark frosted panel — for use on photos and plum sections */
+.glass-dark {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Glass hover lift */
+.glass-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 20px 50px rgba(190, 79, 92, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Fallback when backdrop-filter is unsupported: keep panels readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(255, 255, 255, 0.9); }
+  .glass-strong { background: rgba(255, 255, 255, 0.96); }
+  .glass-pink { background: rgba(251, 230, 227, 0.97); }
+  .glass-dark { background: rgba(58, 20, 27, 0.85); }
 }
 
 /* Card hover */

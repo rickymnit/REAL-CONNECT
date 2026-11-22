@@ -17,11 +17,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           "focus:outline-none focus:ring-2 focus:ring-offset-2",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           {
-            "bg-primary text-white hover:bg-primary-600 focus:ring-primary": variant === "primary",
+            "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/30 hover:brightness-110 focus:ring-primary": variant === "primary",
             "bg-secondary text-white hover:bg-secondary-600 focus:ring-secondary": variant === "secondary",
             "border-2 border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary":
               variant === "outline",
-            "text-charcoal-600 hover:text-primary hover:bg-primary/5": variant === "ghost",
+            "text-charcoal-600 hover:text-primary hover:bg-white/60": variant === "ghost",
           },
           {
             "px-3 py-1.5 text-sm": size === "sm",

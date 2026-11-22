@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export function ServiceInfoSection() {
   return (
-    <section className="py-20 bg-cream-100">
+    <section className="py-20">
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
@@ -29,28 +29,28 @@ export function ServiceInfoSection() {
             </p>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+              <div className="glass glass-hover flex items-center gap-4 p-4 rounded-2xl">
+                <div className="w-12 h-12 shrink-0 bg-primary/10 rounded-full flex items-center justify-center">
                   <Clock className="text-primary" size={24} />
                 </div>
                 <div>
                   <p className="font-semibold text-charcoal-700">Service Time</p>
-                  <p className="text-charcoal-500">Every Sunday at 10:30 AM</p>
+                  <p className="text-charcoal-500">Every Sunday at 10:00 AM</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
-                <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
+              <div className="glass glass-hover flex items-center gap-4 p-4 rounded-2xl">
+                <div className="w-12 h-12 shrink-0 bg-secondary/10 rounded-full flex items-center justify-center">
                   <MapPin className="text-secondary" size={24} />
                 </div>
                 <div>
                   <p className="font-semibold text-charcoal-700">Location</p>
-                  <p className="text-charcoal-500">54/23, Rajatpath, Mansarovar, Jaipur</p>
+                  <p className="text-charcoal-500">Rooftop, Hotel Shree Residency, 122, Dhuleshwar Mahadev Mandir Ln, near MI Road, C-Scheme, Jaipur 302001</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
+              <div className="glass glass-hover flex items-center gap-4 p-4 rounded-2xl">
+                <div className="w-12 h-12 shrink-0 bg-accent/10 rounded-full flex items-center justify-center">
                   <Users className="text-accent" size={24} />
                 </div>
                 <div>
@@ -62,7 +62,7 @@ export function ServiceInfoSection() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 mt-8 px-8 py-4 bg-charcoal-700 text-white font-medium rounded-full hover:bg-charcoal-800 transition-colors"
+              className="inline-flex items-center gap-2 mt-8 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-primary/30 hover:brightness-110 transition-all"
             >
               Plan Your Visit
             </Link>
@@ -76,16 +76,17 @@ export function ServiceInfoSection() {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+            <div className="glass relative rounded-3xl overflow-hidden p-2">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.6!2d75.75!3d26.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDUxJzAwLjAiTiA3NcKwNDUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1"
+                src="https://maps.google.com/maps?q=Hotel+Shree+Residency%2C+122%2C+Dhuleshwar+Mahadev+Mandir+Ln%2C+C-Scheme%2C+Jaipur%2C+Rajasthan+302001&z=16&output=embed"
+                title="Map to Hotel Shree Residency, C-Scheme, Jaipur"
                 width="100%"
                 height="450"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="grayscale-[20%]"
+                className="rounded-2xl grayscale-[20%]"
               />
             </div>
           </motion.div>

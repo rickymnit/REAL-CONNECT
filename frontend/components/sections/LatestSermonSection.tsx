@@ -6,7 +6,7 @@ import { Play, ArrowRight } from "lucide-react";
 
 export function LatestSermonSection() {
   return (
-    <section className="py-20 bg-cream-100">
+    <section className="py-20">
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Video Thumbnail */}
@@ -17,19 +17,21 @@ export function LatestSermonSection() {
             className="relative group cursor-pointer"
           >
             <Link href="/sermons">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video">
+              <div className="glass p-2 rounded-3xl">
+              <div className="relative rounded-2xl overflow-hidden aspect-video">
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                   style={{
                     backgroundImage: `url('https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=1200&q=80')`,
                   }}
                 />
-                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
+                <div className="absolute inset-0 bg-accent-900/30 group-hover:bg-accent-900/40 transition-colors" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <div className="glass-strong w-20 h-20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Play className="text-primary ml-1" size={32} fill="currentColor" />
                   </div>
                 </div>
+              </div>
               </div>
             </Link>
           </motion.div>
@@ -53,7 +55,7 @@ export function LatestSermonSection() {
             </p>
             <Link
               href="/sermons"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-medium rounded-full hover:bg-primary-600 transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-primary/30 hover:brightness-110 transition-all"
             >
               Browse All Sermons
               <ArrowRight size={18} />

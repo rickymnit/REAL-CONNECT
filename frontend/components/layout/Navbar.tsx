@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -20,6 +21,9 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  // trailingSlash is on in next.config, so "/about/" must match "/about"
+  const isActive = (href: string) =>
+    (pathname?.replace(/\/+$/, "") || "/") === (href.replace(/\/+$/, "") || "/");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,45 +46,45 @@ export function Navbar() {
         transition={{ duration: 0.5, ease: "easeOut" }}
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-sm py-3"
-            : "bg-transparent py-5"
+          isScrolled ? "pt-2" : "pt-4"
         )}
       >
         <div className="container-custom">
-          <nav className="flex items-center justify-between">
+          <nav
+            className={cn(
+              "glass-pink flex items-center justify-between rounded-full transition-all duration-300",
+              isScrolled ? "pl-4 pr-2 py-1.5" : "pl-4 pr-2.5 py-2"
+            )}
+          >
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2">
-              <span
+            <Link href="/" className="flex items-center shrink-0" aria-label="Real Connect Church — home">
+              <Image
+                src="/images/logo.png"
+                alt="Real Connect Church"
+                width={720}
+                height={400}
+                priority
                 className={cn(
-                  "text-xl md:text-2xl font-heading font-bold transition-colors",
-                  isScrolled ? "text-charcoal-700" : "text-charcoal-700"
+                  "w-auto transition-all duration-300",
+                  isScrolled ? "h-11 md:h-12" : "h-12 md:h-14"
                 )}
-              >
-                Real<span className="text-primary">Connect</span>
-              </span>
+              />
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "text-sm font-medium transition-colors relative group",
-                    pathname === link.href
-                      ? "text-primary"
-                      : "text-charcoal-600 hover:text-primary"
+                    "px-4 py-2 text-sm font-medium rounded-full transition-all",
+                    isActive(link.href)
+                      ? "bg-white/80 text-primary-600 shadow-sm shadow-primary/20"
+                      : "text-charcoal-800 hover:text-primary-600 hover:bg-white/50"
                   )}
                 >
                   {link.label}
-                  <span
-                    className={cn(
-                      "absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300",
-                      pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
-                    )}
-                  />
                 </Link>
               ))}
             </div>
@@ -89,7 +93,7 @@ export function Navbar() {
             <div className="hidden lg:block">
               <Link
                 href="/contact"
-                className="inline-flex items-center px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-full hover:bg-primary-600 transition-colors"
+                className="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:brightness-110 transition-all"
               >
                 Visit Us
               </Link>
@@ -98,7 +102,7 @@ export function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-charcoal-700"
+              className="lg:hidden p-2.5 rounded-full text-charcoal-700 hover:bg-white/70 transition-colors"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -117,7 +121,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+              className="fixed inset-0 bg-accent-900/30 backdrop-blur-sm z-40 lg:hidden"
             />
 
             {/* Menu Panel */}
@@ -126,16 +130,20 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-[280px] bg-white z-50 lg:hidden shadow-xl"
+              className="glass-pink fixed top-3 right-3 bottom-3 w-[290px] rounded-3xl z-50 lg:hidden"
             >
               <div className="p-6">
                 <div className="flex justify-between items-center mb-8">
-                  <span className="text-xl font-heading font-bold text-charcoal-700">
-                    Menu
-                  </span>
+                  <Image
+                    src="/images/logo.png"
+                    alt="Real Connect Church"
+                    width={720}
+                    height={400}
+                    className="h-12 w-auto"
+                  />
                   <button
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-2 text-charcoal-500 hover:text-charcoal-700"
+                    className="p-2 rounded-full text-charcoal-500 hover:text-charcoal-700 hover:bg-white/70" aria-label="Close menu"
                   >
                     <X size={24} />
                   </button>
@@ -153,9 +161,9 @@ export function Navbar() {
                         href={link.href}
                         className={cn(
                           "block py-3 px-4 text-lg font-medium rounded-lg transition-colors",
-                          pathname === link.href
-                            ? "bg-primary/10 text-primary"
-                            : "text-charcoal-600 hover:bg-gray-50"
+                          isActive(link.href)
+                            ? "bg-white/80 text-primary-600 shadow-sm shadow-primary/20"
+                            : "text-charcoal-800 hover:bg-white/50"
                         )}
                       >
                         {link.label}
@@ -164,10 +172,10 @@ export function Navbar() {
                   ))}
                 </nav>
 
-                <div className="mt-8 pt-8 border-t border-gray-100">
+                <div className="mt-8 pt-8 border-t border-white/60">
                   <Link
                     href="/contact"
-                    className="block w-full text-center py-3 px-4 bg-primary text-white font-medium rounded-lg hover:bg-primary-600 transition-colors"
+                    className="block w-full text-center py-3 px-4 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-primary/30 hover:brightness-110 transition-all"
                   >
                     Visit Us This Sunday
                   </Link>

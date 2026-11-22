@@ -30,7 +30,7 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -56,14 +56,14 @@ export function FeaturesSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Link href={feature.link} className="group block">
-                <div className="p-8 bg-cream-50 rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2 h-full">
+                <div className="glass glass-hover p-8 rounded-3xl h-full">
                   <div
                     className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 ${
                       feature.color === "primary"
-                        ? "bg-primary/10 text-primary"
+                        ? "bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/20"
                         : feature.color === "secondary"
-                        ? "bg-secondary/10 text-secondary"
-                        : "bg-accent/10 text-accent"
+                        ? "bg-gradient-to-br from-secondary/20 to-secondary/5 text-secondary ring-1 ring-secondary/20"
+                        : "bg-gradient-to-br from-accent/20 to-accent/5 text-accent ring-1 ring-accent/20"
                     }`}
                   >
                     <feature.icon size={32} />

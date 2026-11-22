@@ -47,7 +47,7 @@ export function BeliefsSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20">
       <div className="container-custom max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -71,11 +71,11 @@ export function BeliefsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="border border-gray-100 rounded-xl overflow-hidden"
+              className="glass rounded-2xl overflow-hidden"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center gap-4 p-5 text-left hover:bg-cream-50 transition-colors"
+                className="w-full flex items-center gap-4 p-5 text-left hover:bg-white/50 transition-colors"
               >
                 <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
                   <belief.icon className="text-primary" size={20} />

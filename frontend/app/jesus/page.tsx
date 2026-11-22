@@ -41,7 +41,7 @@ export default function JesusPage() {
             Either way, you are welcome to join us for one of our Sunday morning meetings.
           </p>
 
-          <div className="bg-cream-100 p-8 rounded-2xl my-12">
+          <div className="glass p-8 rounded-3xl my-12">
             <h2 className="text-2xl font-heading font-bold text-charcoal-700 mb-4">
               Why Jesus Matters
             </h2>
@@ -59,7 +59,7 @@ export default function JesusPage() {
           <div className="text-center mt-12">
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-medium rounded-full hover:bg-primary-600 transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-primary/30 hover:brightness-110 transition-all"
             >
               Visit Us This Sunday
             </a>

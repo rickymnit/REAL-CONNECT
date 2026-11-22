@@ -29,7 +29,7 @@ const pillars = [
 
 export function MissionSection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

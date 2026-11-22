@@ -26,15 +26,18 @@ const testimonials = [
 
 export function TestimonialsSection() {
   return (
-    <section className="py-20 bg-charcoal-800">
-      <div className="container-custom">
+    <section className="relative py-20 overflow-hidden bg-gradient-to-br from-accent-700 via-accent-600 to-primary-800">
+      {/* glow blobs for the glass to blur over */}
+      <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/40 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 right-0 w-[28rem] h-[28rem] rounded-full bg-secondary/40 blur-3xl" />
+      <div className="relative container-custom">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="text-primary font-medium text-sm tracking-wider uppercase">
+          <span className="text-primary-200 font-medium text-sm tracking-wider uppercase">
             Testimonials
           </span>
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mt-3">
@@ -52,19 +55,19 @@ export function TestimonialsSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="relative"
             >
-              <div className="p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 h-full">
-                <Quote className="text-primary mb-6" size={32} />
-                <p className="text-white/80 leading-relaxed mb-8">
+              <div className="glass-dark p-8 rounded-3xl h-full transition-transform duration-300 hover:-translate-y-1.5">
+                <Quote className="text-primary-300 mb-6" size={32} />
+                <p className="text-white/90 leading-relaxed mb-8">
                   &ldquo;{testimonial.quote}&rdquo;
                 </p>
                 <div className="flex items-center gap-4">
                   <div
-                    className="w-12 h-12 rounded-full bg-cover bg-center"
+                    className="w-12 h-12 rounded-full bg-cover bg-center ring-2 ring-white/40"
                     style={{ backgroundImage: `url(${testimonial.image})` }}
                   />
                   <div>
                     <p className="text-white font-semibold">{testimonial.name}</p>
-                    <p className="text-white/60 text-sm">{testimonial.role}</p>
+                    <p className="text-white/70 text-sm">{testimonial.role}</p>
                   </div>
                 </div>
               </div>

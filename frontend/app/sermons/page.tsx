@@ -27,9 +27,9 @@ export default function SermonsPage() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="bg-cream-50 rounded-2xl overflow-hidden shadow-sm"
+              className="glass glass-hover rounded-3xl overflow-hidden"
             >
-              <div className="aspect-video bg-gray-200" />
+              <div className="aspect-video bg-gradient-to-br from-primary-200 to-secondary-200" />
               <div className="p-6">
                 <h3 className="text-xl font-heading font-bold text-charcoal-700 mb-2">
                   Sermon Title {i}

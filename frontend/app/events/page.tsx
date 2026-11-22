@@ -23,22 +23,22 @@ export default function EventsPage() {
         </div>
 
         {/* Weekly Schedule */}
-        <div className="bg-cream-100 rounded-2xl p-8 mb-12">
+        <div className="glass rounded-3xl p-8 mb-12">
           <h2 className="text-2xl font-heading font-bold text-charcoal-700 mb-6">
             Weekly Schedule
           </h2>
           <div className="space-y-4">
-            <div className="flex items-center gap-4 p-4 bg-white rounded-xl">
+            <div className="flex items-center gap-4 p-4 bg-white/60 border border-white/80 rounded-2xl">
               <div className="w-16 h-16 bg-primary/10 rounded-xl flex flex-col items-center justify-center">
                 <span className="text-xs text-primary font-medium">SUN</span>
-                <span className="text-lg font-bold text-charcoal-700">10:30</span>
+                <span className="text-lg font-bold text-charcoal-700">10:00</span>
               </div>
               <div>
                 <h3 className="font-semibold text-charcoal-700">Sunday Service</h3>
                 <p className="text-charcoal-500 text-sm">Main worship service with sermon and communion</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 p-4 bg-white rounded-xl">
+            <div className="flex items-center gap-4 p-4 bg-white/60 border border-white/80 rounded-2xl">
               <div className="w-16 h-16 bg-secondary/10 rounded-xl flex flex-col items-center justify-center">
                 <span className="text-xs text-secondary font-medium">WED</span>
                 <span className="text-lg font-bold text-charcoal-700">7:00</span>

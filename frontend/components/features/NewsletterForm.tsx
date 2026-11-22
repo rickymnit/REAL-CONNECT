@@ -62,13 +62,13 @@ export function NewsletterForm() {
           type="email"
           placeholder="Enter your email"
           {...register("email")}
-          className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors"
+          className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/25 rounded-full text-white placeholder-white/60 focus:outline-none focus:border-primary-300 focus:bg-white/15 transition-colors"
         />
       </div>
       <button
         type="submit"
         disabled={status === "loading"}
-        className="px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+        className="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-black/20 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
       >
         {status === "loading" ? (
           <>

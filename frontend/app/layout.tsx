@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Real Connect Church",
   },
   description:
-    "Real Connect Church is a multicultural Christian church in Jaipur focused on community, belonging, and spiritual growth. Sunday services at 10:30 AM.",
+    "Real Connect Church is a multicultural Christian church in Jaipur focused on community, belonging, and spiritual growth. Sunday services at 10:00 AM.",
   keywords: [
     "church",
     "Jaipur",

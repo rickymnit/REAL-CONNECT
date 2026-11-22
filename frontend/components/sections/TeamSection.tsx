@@ -11,15 +11,15 @@ const team = [
   },
   {
     name: "Brian & Liz",
-    role: "Elder and Connect Group Leaders",
-    bio: "Brian is Married to Liz and they have a daughter. Brian is an Elder in the church and a senior executive in a real estate firm. Liz is senior marketing executive and together they lead a connect group. They are passionate worshippers.",
+    role: "Associate Pastors and Connect Group Leaders",
+    bio: "Brian is a Director at an IT firm, while Liz is a senior marketing executive. They are married and blessed with a daughter.\n\nTogether, they serve as Associate Pastors of the church and lead a Connect Group. They are passionate worshippers with a deep love for God and a heart for building meaningful relationships, nurturing spiritual growth, and serving the church community.",
     image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&h=500&fit=crop",
   },
 ];
 
 export function TeamSection() {
   return (
-    <section className="py-20 bg-cream-100">
+    <section className="py-20">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -43,7 +43,7 @@ export function TeamSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-2xl overflow-hidden shadow-sm"
+              className="glass glass-hover rounded-3xl overflow-hidden"
             >
               <div
                 className="aspect-[4/3] bg-cover bg-center"
@@ -56,9 +56,13 @@ export function TeamSection() {
                 <p className="text-primary font-medium text-sm mb-4">
                   {member.role}
                 </p>
-                <p className="text-charcoal-500 text-sm leading-relaxed">
-                  {member.bio}
-                </p>
+                <div className="space-y-3">
+                  {member.bio.split("\n\n").map((para, i) => (
+                    <p key={i} className="text-charcoal-500 text-sm leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
+                </div>
               </div>
             </motion.div>
           ))}

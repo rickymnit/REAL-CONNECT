@@ -42,13 +42,13 @@ export function ContactFormSection() {
   };
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20">
       <div className="container-custom max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-cream-50 rounded-2xl p-8 md:p-12"
+          className="glass rounded-3xl p-8 md:p-12"
         >
           {status === "success" ? (
             <div className="text-center py-8">
@@ -78,7 +78,7 @@ export function ContactFormSection() {
                   <input
                     type="text"
                     {...register("name")}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white/60 border border-white/80 focus:bg-white/90 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                     placeholder="John Doe"
                   />
                   {errors.name && (
@@ -92,7 +92,7 @@ export function ContactFormSection() {
                   <input
                     type="email"
                     {...register("email")}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white/60 border border-white/80 focus:bg-white/90 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                     placeholder="john@example.com"
                   />
                   {errors.email && (
@@ -109,7 +109,7 @@ export function ContactFormSection() {
                   <input
                     type="tel"
                     {...register("phone")}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white/60 border border-white/80 focus:bg-white/90 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -120,7 +120,7 @@ export function ContactFormSection() {
                   <input
                     type="text"
                     {...register("subject")}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-white/60 border border-white/80 focus:bg-white/90 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                     placeholder="How can we help?"
                   />
                   {errors.subject && (
@@ -136,7 +136,7 @@ export function ContactFormSection() {
                 <textarea
                   {...register("message")}
                   rows={5}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-white/60 border border-white/80 focus:bg-white/90 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
                   placeholder="Tell us what's on your mind..."
                 />
                 {errors.message && (
@@ -147,7 +147,7 @@ export function ContactFormSection() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-primary text-white font-medium rounded-lg hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-full shadow-lg shadow-primary/30 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {status === "loading" ? (
                   <>

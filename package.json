@@ -1,0 +1,13 @@
+{
+  "name": "real-connect",
+  "private": true,
+  "description": "Repo-root entry point so hosts that run from the repo root (e.g. GoDaddy Node.js Apps) find the Next.js site in ./frontend",
+  "scripts": {
+    "postinstall": "npm ci --prefix frontend --include=dev",
+    "build": "npm run build --prefix frontend",
+    "start": "(test -f frontend/.next/BUILD_ID || npm run build --prefix frontend) && npm start --prefix frontend"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

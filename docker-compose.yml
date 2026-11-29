@@ -55,6 +55,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: realconnect-frontend
+    # Local dev: hot reload against the mounted source (the image itself runs a production build)
+    command: npm run dev
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:8000
     ports:

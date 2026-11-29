@@ -1,18 +1,18 @@
 FROM node:18-alpine
 
 WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
 
-# Copy package files
+# Install dependencies (cached unless package files change)
 COPY package*.json ./
-
-# Install dependencies
 RUN npm ci
 
-# Copy application code
+# Build the production site
 COPY . .
+RUN npm run build
 
-# Expose port
+ENV NODE_ENV=production
 EXPOSE 3000
 
-# Run the development server
-CMD ["npm", "run", "dev"]
+# Railway (and most hosts) provide $PORT; fall back to 3000 locally
+CMD ["sh", "-c", "npx next start -p ${PORT:-3000}"]

@@ -13,7 +13,7 @@ const testimonials = [
   {
     quote: "Being part of this church has transformed my understanding of God's love. The sermons are practical and relevant to everyday life in the city.",
     name: "Ethel",
-    role: "Youth minitry volunteer",
+    role: "Youth ministry volunteer",
   },
   {
     quote: "I came searching for belonging and found a family. Real Connect lives up to its name - it's a place where real connections are made.",

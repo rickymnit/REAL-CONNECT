@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Clock, Mail, Navigation, Users, Instagram } from "lucide-react";
+import { MapPin, Clock, Mail, Navigation, Users, Instagram, Facebook } from "lucide-react";
 import { site } from "@/lib/site";
 
 const rows = [
@@ -44,6 +44,21 @@ const rows = [
         className="font-medium text-primary-600 underline-offset-4 hover:underline"
       >
         {site.instagram.handle}
+      </a>
+    ),
+  },
+  {
+    icon: Facebook,
+    tone: "bg-secondary/10 text-secondary",
+    label: "Facebook",
+    body: (
+      <a
+        href={site.facebook.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-primary-600 underline-offset-4 hover:underline"
+      >
+        Real Connect Church
       </a>
     ),
   },

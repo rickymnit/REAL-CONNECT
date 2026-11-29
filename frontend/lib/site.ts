@@ -7,6 +7,10 @@ const venueQuery =
 
 export const site = {
   name: "Real Connect Church",
+  /** How the church describes itself — leadership asked not to use "Christian church" */
+  tagline: "Multicultural gospel-centred church",
+  /** Parent organisation; shown in the footer */
+  parentOrg: "A Unit of Vastavik Samudayik Sewa",
   email: "realconnectjaipur@gmail.com",
   service: {
     day: "Sunday",
@@ -27,6 +31,10 @@ export const site = {
     handle: "@real_connect_church",
     url: "https://www.instagram.com/real_connect_church/",
     dm: "https://ig.me/m/real_connect_church",
+  },
+  facebook: {
+    // TODO: confirm this is the church's actual Facebook page
+    url: "https://www.facebook.com/realconnectchurch",
   },
   maps: {
     embed: `https://maps.google.com/maps?q=${encodeURIComponent(venueQuery)}&z=16&output=embed`,

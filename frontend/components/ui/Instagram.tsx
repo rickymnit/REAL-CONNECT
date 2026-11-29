@@ -1,4 +1,4 @@
-import { Instagram } from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 
@@ -41,6 +41,34 @@ export function InstagramLink({
       <Instagram size={iconSize} aria-hidden="true" />
       {children ?? <>Follow {site.instagram.handle}</>}
       <span className="sr-only"> (opens Instagram in a new tab)</span>
+    </a>
+  );
+}
+
+/** External link to the church Facebook page. Opens in a new tab. */
+export function FacebookLink({
+  variant = "light",
+  children,
+  className,
+  href = site.facebook.url,
+  iconSize = 18,
+}: {
+  variant?: Variant;
+  children?: React.ReactNode;
+  className?: string;
+  href?: string;
+  iconSize?: number;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn("inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all", styles[variant], className)}
+    >
+      <Facebook size={iconSize} aria-hidden="true" />
+      {children ?? <>Follow us on Facebook</>}
+      <span className="sr-only"> (opens Facebook in a new tab)</span>
     </a>
   );
 }

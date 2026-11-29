@@ -62,7 +62,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed"
           >
-            A multicultural Christian church in Jaipur where everyone is welcome. 
+            A multicultural gospel-centred church in Jaipur where everyone is welcome. 
             You may not believe everything, but you can always belong.
           </motion.p>
 

@@ -7,18 +7,18 @@ import { JharokhaDivider } from "@/components/ui/JaipurMotifs";
 const testimonials = [
   {
     quote: "Real Connect Church has been a place where I found genuine community and grew deeper in my faith. The welcoming atmosphere made me feel at home from day one.",
-    name: "Jaison",
+    name: "Ebron",
     role: "Church Member",
   },
   {
     quote: "Being part of this church has transformed my understanding of God's love. The sermons are practical and relevant to everyday life in the city.",
-    name: "Praveen",
-    role: "Connect Group Leader",
+    name: "Ethel",
+    role: "Youth minitry volunteer",
   },
   {
     quote: "I came searching for belonging and found a family. Real Connect lives up to its name - it's a place where real connections are made.",
-    name: "Vicky",
-    role: "Youth Ministry",
+    name: "Joshua Sahay",
+    role: "Youth Leader",
   },
 ];
 

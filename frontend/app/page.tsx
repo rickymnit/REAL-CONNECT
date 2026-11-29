@@ -10,7 +10,7 @@ import { InstagramSection } from "@/components/sections/InstagramSection";
 export const metadata: Metadata = {
   title: "Real Connect Church | You Belong Here",
   description:
-    "Welcome to Real Connect Church - a multicultural Christian church in Jaipur where you can belong and grow in faith. Sunday services at 10:00 AM.",
+    "Welcome to Real Connect Church - a multicultural gospel-centred church in Jaipur where you can belong and grow in faith. Sunday services at 10:00 AM.",
 };
 
 export default function HomePage() {

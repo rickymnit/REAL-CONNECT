@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Mail, Clock, Instagram, Navigation } from "lucide-react";
-import { InstagramLink } from "@/components/ui/Instagram";
+import { MapPin, Mail, Clock, Instagram, Facebook, Navigation } from "lucide-react";
+import { InstagramLink, FacebookLink } from "@/components/ui/Instagram";
 import { site } from "@/lib/site";
 import { NewsletterForm } from "@/components/features/NewsletterForm";
 import { JaipurSkyline } from "@/components/ui/JaipurMotifs";
@@ -47,11 +47,19 @@ export function Footer() {
                 className="h-20 w-auto"
               />
             </Link>
+            <p className="text-primary-200 text-xs font-semibold tracking-wider uppercase mb-3">
+              {site.parentOrg}
+            </p>
             <p className="text-white/70 text-sm leading-relaxed mb-6">
-              A multicultural Christian church in Jaipur where everyone belongs. 
+              A multicultural gospel-centred church in Jaipur where everyone belongs. 
               Come experience authentic community and grow in your faith journey.
             </p>
-            <InstagramLink variant="glass" className="!px-5 !py-2.5 text-sm" />
+            <div className="flex flex-wrap gap-3">
+              <InstagramLink variant="glass" className="!px-5 !py-2.5 text-sm" />
+              <FacebookLink variant="glass" className="!px-5 !py-2.5 text-sm">
+                Facebook
+              </FacebookLink>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -128,6 +136,17 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
+                <Facebook size={18} className="text-primary-300 shrink-0" aria-hidden="true" />
+                <a
+                  href={site.facebook.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/90 font-medium hover:text-primary-300 transition-colors text-sm"
+                >
+                  Facebook
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
                 <Mail size={18} className="text-primary-300 shrink-0" />
                 <a
                   href={`mailto:${site.email}`}
@@ -160,7 +179,7 @@ export function Footer() {
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-white/60 text-sm text-center md:text-left">
-              &copy; {new Date().getFullYear()} Real Connect Church. All rights reserved.
+              &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
             </p>
             <div className="flex gap-6">
               <Link

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { InstagramLink } from "@/components/ui/Instagram";
+import { InstagramLink, FacebookLink } from "@/components/ui/Instagram";
 import { site } from "@/lib/site";
 import { HawaMahal, Kite, JharokhaDivider } from "@/components/ui/JaipurMotifs";
 
@@ -35,6 +35,7 @@ export function ContactHero() {
               Message us on Instagram
             </InstagramLink>
             <InstagramLink variant="light" className="px-7 py-3.5" />
+            <FacebookLink variant="light" className="px-7 py-3.5" />
           </div>
           <p className="mt-3 text-sm text-charcoal-500">Instagram is the quickest way to reach us.</p>
         </motion.div>

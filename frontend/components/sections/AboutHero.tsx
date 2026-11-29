@@ -25,7 +25,7 @@ export function AboutHero() {
           </h1>
           <JharokhaDivider className="mx-auto -mt-2 mb-6 w-40 h-7 text-primary/50" />
           <p className="text-xl text-charcoal-500 leading-relaxed">
-            Real Connect Church is a multicultural Christian community in Jaipur 
+            Real Connect Church is a multicultural gospel-centred church in Jaipur 
             where people from different walks of life come together to worship Jesus 
             and grow in His love.
           </p>

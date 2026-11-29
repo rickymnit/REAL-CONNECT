@@ -22,11 +22,12 @@ export const metadata: Metadata = {
     template: "%s | Real Connect Church",
   },
   description:
-    "Real Connect Church is a multicultural Christian church in Jaipur focused on community, belonging, and spiritual growth. Sunday services at 10:00 AM.",
+    "Real Connect Church is a multicultural gospel-centred church in Jaipur focused on community, belonging, and spiritual growth. Sunday services at 10:00 AM.",
   keywords: [
     "church",
     "Jaipur",
-    "Christian",
+    "gospel",
+    "multicultural",
     "worship",
     "community",
     "sermons",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "Real Connect Church",
     title: "Real Connect Church | You Belong Here",
     description:
-      "A multicultural Christian church focused on community, belonging, and spiritual growth.",
+      "A multicultural gospel-centred church focused on community, belonging, and spiritual growth.",
     images: [
       {
         url: "/images/og-image.jpg",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Real Connect Church | You Belong Here",
     description:
-      "A multicultural Christian church focused on community, belonging, and spiritual growth.",
+      "A multicultural gospel-centred church focused on community, belonging, and spiritual growth.",
     images: ["/images/og-image.jpg"],
   },
   robots: {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Instagram } from "lucide-react";
+import { Menu, X, Instagram, Facebook } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { HawaMahal } from "@/components/ui/JaipurMotifs";
@@ -118,6 +118,16 @@ export function Navbar() {
               >
                 <Instagram size={19} aria-hidden="true" />
               </a>
+              <a
+                href={site.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Facebook"
+                title="Follow us on Facebook"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-secondary bg-white/60 border border-white/80 hover:bg-white hover:text-primary-600 hover:scale-105 transition-all"
+              >
+                <Facebook size={19} aria-hidden="true" />
+              </a>
               <Link
                 href="/contact"
                 className="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:brightness-110 transition-all"
@@ -221,6 +231,15 @@ export function Navbar() {
                   >
                     <Instagram size={18} aria-hidden="true" />
                     Follow {site.instagram.handle}
+                  </a>
+                  <a
+                    href={site.facebook.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex w-full items-center justify-center gap-2 py-3 px-4 rounded-full bg-white/70 border border-white text-primary-600 font-medium hover:bg-white transition-colors"
+                  >
+                    <Facebook size={18} aria-hidden="true" />
+                    Follow us on Facebook
                   </a>
                 </div>
 

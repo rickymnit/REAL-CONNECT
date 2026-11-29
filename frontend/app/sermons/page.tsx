@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Navigation } from "lucide-react";
+import { ArrowRight, Navigation, LogOut } from "lucide-react";
 import { JharokhaDivider, JalMahal } from "@/components/ui/JaipurMotifs";
 import { site } from "@/lib/site";
 import { InstagramLink } from "@/components/ui/Instagram";
@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: "Sermons",
   description:
     "Watch and listen to life-changing sermons from Real Connect Church. Messages that inspire and transform.",
+  // Members-only (see middleware.ts) — keep out of search results
+  robots: { index: false, follow: false },
 };
 
 export default function SermonsPage() {
@@ -64,6 +66,16 @@ export default function SermonsPage() {
             </InstagramLink>
           </p>
         </div>
+
+        <form action="/api/sermons-logout/" method="post" className="mt-8 text-center">
+          <button
+            type="submit"
+            className="inline-flex items-center gap-2 text-sm text-charcoal-500 hover:text-primary-600 transition-colors"
+          >
+            <LogOut size={14} aria-hidden="true" />
+            Sign out
+          </button>
+        </form>
       </div>
     </div>
   );
